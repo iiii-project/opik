@@ -2,7 +2,7 @@
 #######################################################################
 # Multi-stage build: Build stage
 #######################################################################
-FROM docker:29.5.1 AS builder
+FROM docker:29.5.3 AS builder
 
 # Alpine base ships /bin/ash, not bash; ash honors -o pipefail for the RUN
 # below whose pipe into xargs would otherwise mask a failing find.
@@ -40,7 +40,7 @@ RUN set -eux; \
 #######################################################################
 # Multi-stage build: Runtime stage
 #######################################################################
-FROM docker:29.5.1
+FROM docker:29.5.3
 
 # libexpat --upgrade mitigates CVEs; tini (PID 1 reaper) + python3 are the
 # runtime-only OS deps.
