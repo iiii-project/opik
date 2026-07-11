@@ -40,7 +40,8 @@ public class CostService {
             Map.entry("elastic", "elastic"),
             Map.entry("microsoft", "azure"),
             Map.entry("azure", "azure"),
-            Map.entry("mistral", "mistral"));
+            Map.entry("mistral", "mistral"),
+            Map.entry("perplexity", "perplexity"));
 
     // Online evaluation (and OTel ingestion) resolve models to LlmProvider serialized values whose names
     // differ from the canonical price-table vocabulary. Normalize those to the single canonical provider
